@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Passwordless Auth</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container {
+            padding: 50px 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            max-width: 420px;
+            width: 90%;
+        }
+        .icon { font-size: 48px; text-align: center; margin-bottom: 16px; }
+        h1 { font-size: 1.6rem; text-align: center; margin-bottom: 8px; }
+        .subtitle { color: rgba(255,255,255,0.5); text-align: center; margin-bottom: 32px; font-size: 0.9rem; }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        input:focus { border-color: #667eea; }
+        input::placeholder { color: rgba(255,255,255,0.3); }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .message {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .message.success { background: rgba(72,199,142,0.2); color: #48c78e; border: 1px solid rgba(72,199,142,0.3); }
+        .message.error { background: rgba(255,99,99,0.2); color: #ff6363; border: 1px solid rgba(255,99,99,0.3); }
+        .link { text-align: center; margin-top: 20px; font-size: 0.9rem; color: rgba(255,255,255,0.5); }
+        .link a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">✨</div>
+        <h1>Create Account</h1>
+        <p class="subtitle">Register using your fingerprint or security key</p>
+        <input type="text" id="username" placeholder="Choose a username" autocomplete="username" />
+        <button class="btn" id="registerBtn" onclick="startRegistration()">Register with Biometric</button>
+        <div class="message" id="message"></div>
+        <div class="link">Already have an account? <a href="/login">Sign in</a></div>
+    </div>
+    <script src="/static/webauthn.js"></script>
+</body>
+</html>
